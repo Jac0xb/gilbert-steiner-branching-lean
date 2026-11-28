@@ -99,14 +99,10 @@ automation:
       framework: "Automated theorem proving workflow"
       tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib (11 Lean modules: Challenge, Solution, GilbertSteiner,
-    and GilbertSteiner/{Defs,LocalOpt,GaussianSpectral,UpperBound,Concentration,Calibration,
-    LowerBound,Main}; 0 sorry outside Challenge.lean, 0 native_decide, 0 set_option). Built cleanly
-    via `lake build` (3231 jobs, exit 0) and verified by `lake comparator --paranoid` across all 6
-    kernels (`Lean paranoid`, `lean4lean` [54,729 decls], `nanoda`, `con-leche` [54,732 decls
-    --verified], `con-ron` [54,732 decls --verified], `Lean default`) with axioms strictly in
-    `{propext, Quot.sound, Classical.choice}`.
-
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
+    Checked locally prior to submission with `lake build` and `lake comparator --config
+    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
+    this commit are recorded in Palomar's mechanical verification report.
 fidelity:
   divergences: >-
     (1) `IsLocallyOptimal G mu p` in Challenge.lean requires G to minimize cost over all admissible
@@ -122,10 +118,11 @@ review:
   status: "self-assessed"
   reviewers: ["Jacob (@Jac0xb)"]
   notes: >-
-    Definitions and theorems verified against Cherkashin's Question 1.2 in arXiv:2611.03403. Full
-    Lean v4.35.0 build (3,231 jobs, exit 0, 0 warnings outside Challenge.lean) and 6-kernel `lake
-    comparator --paranoid` accepted (`Your solution is okay!`; lean4lean 54,729 decls,
-    con-leche/con-ron 54,732 decls --verified, strictly [propext, Quot.sound, Classical.choice]).
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
+    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
+    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
+    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
+    commit are recorded in Palomar's mechanical verification report.
 alignment:
   namespace: "GilbertSteiner"
   statements:
