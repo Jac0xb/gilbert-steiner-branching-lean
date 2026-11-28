@@ -38,7 +38,7 @@ sources:
     authors: ["Yana Teplitskaya"]
     year: 2026
     location: "https://arxiv.org/abs/2611.03403"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Collects open problems from the Minisymposium on Length Optimization (MDS 2026), including
@@ -68,7 +68,7 @@ sources:
     authors: ["Danila Cherkashin"]
     year: 2025
     location: "https://arxiv.org/abs/2507.13532"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Submitted July 17, 2025; proves only degree-3 branching occurs iff d = 2 or p < 1/2, and
