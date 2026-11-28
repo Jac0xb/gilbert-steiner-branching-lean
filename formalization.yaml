@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Polynomial Growth Exponent of Maximal Branching Degrees in the Higher-Dimensional Gilbert-Steiner Problem"
+  description: >-
+    Complete end-to-end formalization resolving Cherkashin's Question 1.2 in arXiv:2611.03403
+    (posed by Danila Cherkashin at MDS 2026) on the maximal branching degree D(d, p) and single-source equal-mass
+    maximal branching degree D_eq(d, p) of optimal Gilbert-Steiner networks with cost
+    Sum_e ||v - u|| * f_e^p in R^d for fixed p in (1/2, 1) as d -> infinity. Proves matching
+    polynomial upper bounds via subset-merge local optimality, Gaussian half-space and spectral
+    Frobenius bounds, and a degree-2 Delsarte quadratic across dyadic mass shells
+    (D_eq(d, p) <= 1 + (sqrt(2*pi*d) / 2^p)^{1/(1-p)} and D(d, p) = O_p(d^{1/(2(1-p))} (log d)^2)),
+    a matching global single-source lower bound D(d, p) >= D_eq(d, p) >= c_*(p) * d^{1/(2(1-p))}
+    realized by unique global minimizers via a divergence-free calibration functional and
+    Hubbard-Stratonovich sub-Gaussian concentration for discrete Rademacher vectors, the exact
+    asymptotic growth exponent lim_{d -> infinity} log D(d, p) / log d = lim_{d -> infinity}
+    log D_eq(d, p) / log d = 1 / (2(1 - p)) with D_eq(d, p) = Theta_p(d^{1/(2(1-p))}), an exact
+    calibration check on the 3-branch Y-star (cost 1 + 2^{1-p}), and an explicit deterministic
+    cross-polytope star of degree 2d - 1 > d + 1 for every d >= 4 with both p -> 1^- and
+    d -> infinity thresholds.
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.MG", "math.OC"]
+  msc2020: ["49Q20", "52A40", "05C05"]
+
+sources:
+  - title: "Exact Polynomial Growth Exponent of Maximal Branching Degrees in the Higher-Dimensional Gilbert-Steiner Problem"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical proof, construction, and Lean 4 formalization under human oversight."
+  - title: "Open problems from the Length Optimization event at MDS 2026"
+    authors: ["Yana Teplitskaya"]
+    year: 2026
+    location: "https://arxiv.org/abs/2611.03403"
+    type: "preprint"
+    relationship: "background"
+    note: >-
+      Collects open problems from the Minisymposium on Length Optimization (MDS 2026), including
+      Danila Cherkashin's Question 1.2 on upper and lower bounds for maximal
+      branching degrees in the Gilbert-Steiner problem in R^d for large d and fixed p > 1/2.
+  - title: "Minimum-Cost Communication Networks"
+    authors: ["Edgar N. Gilbert"]
+    year: 1967
+    type: "paper"
+    relationship: "background"
+    note: "The Bell System Technical Journal 46(9) (1967), 2209-2227. Introduces the subadditive mass-cost network problem."
+  - title: "An optimal irrigation network with infinitely many branching points"
+    authors: ["Andrea Marchese", "Annalisa Massaccesi"]
+    year: 2016
+    location: "https://arxiv.org/abs/1408.2406"
+    type: "paper"
+    relationship: "background"
+    note: "ESAIM: Control, Optimisation and Calculus of Variations 22(2) (2016), 543-561 (DOI: 10.1051/cocv/2015028). Introduces calibrations for global optimality of branched optimal transport networks."
+  - title: "Branching points in the planar Gilbert-Steiner problem have degree 3"
+    authors: ["Danila Cherkashin", "Fedor Petrov"]
+    year: 2025
+    location: "https://arxiv.org/abs/2309.04202"
+    type: "paper"
+    relationship: "background"
+    note: "Pure and Applied Functional Analysis 10(2) (2025), 331-338. Proves every planar Gilbert-Steiner branching point has degree 3."
+  - title: "On branching points in the Gilbert-Steiner problem"
+    authors: ["Danila Cherkashin"]
+    year: 2025
+    location: "https://arxiv.org/abs/2507.13532"
+    type: "preprint"
+    relationship: "background"
+    note: >-
+      Submitted July 17, 2025; proves only degree-3 branching occurs iff d = 2 or p < 1/2, and
+      maximal branching degree <= d + 1 at p = 1/2.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization of the finite-graph Euclidean Gilbert-Steiner problem on
+    EuclideanSpace R (Fin d) with cost Sum_e dist(e.1, e.2) * (flow e)^p and Kirchhoff balance
+    netFlow = mu: proves subset-merge local optimality (M-out)/(M-in), single-source acyclicity
+    (inDeg <= 1 at internal vertices of global minimizers), pairwise scale-separation Lemma 1,
+    Gaussian half-space cardinality and spectral Frobenius bounds Lemma 2(1)-(2), dyadic-shell
+    Delsarte upper bounds Theorem 1a/1b/1c, Hubbard-Stratonovich discrete Rademacher concentration
+    Lemma 4, divergence-free star calibration and exact uniqueness Lemma 3 (plus Y-star calibration
+    check), matching global lower bound Theorem 2, exact growth exponent Corollary 3, and the
+    deterministic cross-polytope star of degree 2d - 1 with p -> 1^- and d -> infinity thresholds
+    Proposition 4a/4b.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Formalized in Lean 4.35.0 with Mathlib (11 Lean modules: Challenge, Solution, GilbertSteiner,
+    and GilbertSteiner/{Defs,LocalOpt,GaussianSpectral,UpperBound,Concentration,Calibration,
+    LowerBound,Main}; 0 sorry outside Challenge.lean, 0 native_decide, 0 set_option). Built cleanly
+    via `lake build` (3231 jobs, exit 0) and verified by `lake comparator --paranoid` across all 6
+    kernels (`Lean paranoid`, `lean4lean` [54,729 decls], `nanoda`, `con-leche` [54,732 decls
+    --verified], `con-ron` [54,732 decls --verified], `Lean default`) with axioms strictly in
+    `{propext, Quot.sound, Classical.choice}`.
+
+fidelity:
+  divergences: >-
+    (1) `IsLocallyOptimal G mu p` in Challenge.lean requires G to minimize cost over all admissible
+    competitors G' whose vertices lie within distance < delta of G.vertices, allowing arbitrary
+    edge/flow rewiring among nearby vertices. This condition is strictly stronger than standard
+    topology-fixed local optimality, so formal `theorem1_bounded_ratio_outDeg_bound` and
+    `theorem1_general_deg_bound` quantify over a smaller class of locally optimal networks; however,
+    every global minimizer satisfies `IsLocallyOptimal`, so the headline global-minimizer upper
+    bounds (`maxEqualMassBranchingDeg`, `maxBranchingDeg`), lower bounds, and exact asymptotic
+    growth exponent 1 / (2(1 - p)) are completely unaffected. (2) Formalized in the standard
+    finite-directed-graph Euclidean model (rectifiable/Lagrangian traffic plans are not formalized).
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Definitions and theorems verified against Cherkashin's Question 1.2 in arXiv:2611.03403. Full
+    Lean v4.35.0 build (3,231 jobs, exit 0, 0 warnings outside Challenge.lean) and 6-kernel `lake
+    comparator --paranoid` accepted (`Your solution is okay!`; lean4lean 54,729 decls,
+    con-leche/con-ron 54,732 decls --verified, strictly [propext, Quot.sound, Classical.choice]).
+alignment:
+  namespace: "GilbertSteiner"
+  statements:
+    - source: "Calibration check: symmetric 3-branch Y-star has cost 1 + 2^{1-p}, degree 3, and is the unique global minimizer"
+      lean: "GilbertSteiner.calibration_degree_three_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact uniqueness up to degree-2 internal edge subdivisions for all d >= 2 and p in (1/2, 1)."
+    - source: "Theorem 1a (Eq. (1)): bounded-ratio out-degree bound outDeg(O) <= ((alpha^p / 2^p) sqrt(2*pi*d))^{1/(1-p)}"
+      lean: "GilbertSteiner.theorem1_bounded_ratio_outDeg_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved for vertex-delta-neighborhood locally optimal networks (`IsLocallyOptimal`, which includes all global minimizers)."
+    - source: "Theorem 1b (Eq. (2)): single-source equal-mass upper bound D_eq(d, p) <= 1 + (sqrt(2*pi*d) / 2^p)^{1/(1-p)}"
+      lean: "GilbertSteiner.theorem1_single_source_equal_mass_deg_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Includes explicit proof of single-source acyclicity (inDeg O <= 1) and BddAbove (achievedEqualMassDegrees d p)."
+    - source: "Theorem 1c (Eq. (3)): general arbitrary-mass multi-source upper bound D(d, p) <= 2 L(d, p) (24 + 4 ln d) (2*pi)^{(2p-1)/(2(1-p))} d^{1/(2(1-p))}"
+      lean: "GilbertSteiner.theorem1_general_deg_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved for `IsLocallyOptimal` networks and globally optimal branching points (`BddAbove (achievedBranchingDegrees d p)`)."
+    - source: "Theorem 2 (Eq. (4)): matching global single-source lower bound D(d, p) >= D_eq(d, p) >= c_*(p) d^{1/(2(1-p))} realized by unique global minimizers"
+      lean: "GilbertSteiner.theorem2_global_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Constructed via discrete Rademacher concentration (Lemma 4) and strict divergence-free star calibration (Lemma 3)."
+    - source: "Corollary 3 (Eq. (5)): exact asymptotic growth exponent lim_{d -> infinity} log D(d, p) / log d = lim_{d -> infinity} log D_eq(d, p) / log d = 1 / (2(1 - p)) and D_eq(d, p) = Theta_p(d^{1/(2(1-p))})"
+      lean: "GilbertSteiner.corollary3_exact_growth_exponent"
+      module: "Challenge"
+      status: "proved"
+      note: "Combines Theorems 1b, 1c, and 2 via squeeze limits."
+    - source: "Proposition 4a (Eq. (6)): explicit deterministic cross-polytope star of degree 2d - 1 > d + 1 is the unique global minimizer for d >= 4 under Eq. (6)"
+      lean: "GilbertSteiner.proposition4_cross_polytope_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Realizes exact branching degree 2d - 1 with uniqueness up to degree-2 subdivisions."
+    - source: "Proposition 4b: Eq. (6) holds for every fixed d >= 4 as p -> 1^- and for every fixed p in (1/2, 1) as d -> infinity"
+      lean: "GilbertSteiner.proposition4_thresholds"
+      module: "Challenge"
+      status: "proved"
+      note: "Establishes 2d - 1 <= D_eq(d, p) <= D(d, p) in both regimes."
+
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
