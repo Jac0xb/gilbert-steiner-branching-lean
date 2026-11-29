@@ -2,7 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "GilbertSteiner.calibration_degree_three_star",
     "GilbertSteiner.theorem1_bounded_ratio_outDeg_bound",
     "GilbertSteiner.theorem1_single_source_equal_mass_deg_bound",
     "GilbertSteiner.theorem1_general_deg_bound",

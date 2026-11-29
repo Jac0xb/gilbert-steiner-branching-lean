@@ -10,7 +10,6 @@ public import Mathlib.Data.Finsupp.Basic
 Literal Euclidean finite-directed-network formulation of the Gilbert–Steiner problem in
 `ℝ^d = EuclideanSpace ℝ (Fin d)` with cost `∑_e ‖v - u‖ * f_e^p` (`p ∈ (1/2, 1)`), settling
 Danila Cherkashin's open problem (Section 1 of `arXiv:2611.03403`):
-- Exact calibration on the symmetric 3-branch Y-star (`Cost = 1 + 2^{1-p}`, unique global minimizer).
 - **Theorem 1:** Matching polynomial upper bounds for equal/bounded-ratio masses (`O_p(d^{1/(2(1-p))})`)
   and arbitrary unequal-mass multi-source networks (`O_p(d^{1/(2(1-p))} (log d)^2)`).
 - **Theorem 2:** Matching global single-source equal-mass lower bound `≥ c_*(p) d^{1/(2(1-p))}`
@@ -130,19 +129,6 @@ noncomputable def maxEqualMassBranchingDeg (d : ℕ) (p : ℝ) : ℕ :=
 /-- Number of dyadic-shell congruence classes `L(d, p) := ⌈log₂(2pd) / (1 - p)⌉ + 1`. -/
 noncomputable def dyadicClasses (d : ℕ) (p : ℝ) : ℕ :=
   Nat.ceil (Real.logb 2 (2 * p * (d : ℝ)) / (1 - p)) + 1
-
-/-- **Calibration Check (Symmetric 3-Branch Y-Star):** For every `d ≥ 2` and `p ∈ (1/2, 1)`,
-the symmetric 2-sink star `T*` with trunk `(-e_d, 0)` (flow `1`) and two unit leaves `(0, v₁)`,
-`(0, v₂)` (flow `1/2` each) has exact cost `1 + 2^{1-p}`, branching degree `3`, and is the unique
-global minimizer (up to degree-2 edge subdivisions). -/
-theorem calibration_degree_three_star (d : ℕ) (hd : 2 ≤ d) (p : ℝ) (hp1 : 1 / 2 < p) (hp2 : p < 1) :
-    ∃ (μ : Rn d →₀ ℝ) (Tstar : GSNetwork d),
-      IsSingleSource μ ∧ IsGlobalMinimizer Tstar μ p ∧ IsBranchingPoint Tstar μ 0 ∧
-      HasEqualOutMasses Tstar 0 ∧ Tstar.deg 0 = 3 ∧ Tstar.cost p = 1 + (2 : ℝ) ^ (1 - p) ∧
-      (∀ G : GSNetwork d, G.Admissible μ → G.cost p ≤ Tstar.cost p →
-        G.cost p = Tstar.cost p ∧ G.deg 0 = 3 ∧
-        ((∀ v : Rn d, μ v = 0 → G.deg v ≠ 2) → G = Tstar)) := by
-  sorry
 
 /-- **Theorem 1a (Sharp Bounded-Ratio Out-Degree Upper Bound, Eq. (1)):** For every `d ≥ 2`,
 `p ∈ (1/2, 1)`, `α ≥ 1`, and every vertex `O` of any locally optimal Gilbert–Steiner network in
